@@ -3,88 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SENSI TX - Verificación</title>
+<title>99 Noches en el Bosque</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,Arial,sans-serif}
-  body{background:#f9f9f9;color:#111;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-  .top{position:absolute;top:20px;left:0;right:0;text-align:center;color:#5f6368;font-size:13px;letter-spacing:1px}
-  .top b{color:#111}
-  /* CAJA REAL DE RECAPTCHA */
-  .recaptcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08);width:100%;max-width:380px;padding:12px 12px 12px 14px;display:flex;align-items:center;justify-content:space-between}
-  .left{display:flex;align-items:center;gap:14px;cursor:pointer}
-  .box{width:26px;height:26px;border:2px solid #c1c1c1;border-radius:2px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .box:hover{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.15)}
-  .box .spinner{width:20px;height:20px;border:3px solid #e0e0e0;border-top:3px solid #1a73e8;border-radius:50%;animation:spin .8s linear infinite}
-  .box .check{color:#1a73e8;font-size:22px;font-weight:bold;line-height:1}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .txt{font-size:15px;color:#111}
-  .right{text-align:center;width:70px;flex-shrink:0;border-left:1px solid #eee;padding-left:8px}
-  .right img{width:32px;height:32px;opacity:.9}
-  .right .r{font-size:11px;color:#555;line-height:1.1}
-  .right .p{font-size:8px;color:#999;margin-top:3px}
-  .status{text-align:center;margin-top:14px;font-size:13px;color:#1a73e8;min-height:18px}
-  .bar{width:100%;max-width:380px;height:4px;background:#eee;border-radius:99px;margin:10px auto 0;overflow:hidden;display:none}
-  .bar i{display:block;height:100%;background:#1a73e8;width:0%;transition:width 1s linear}
-  .btn{width:100%;max-width:380px;margin:14px auto 0;padding:13px;border:none;border-radius:4px;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer;display:none}
-  .btn:hover{background:#1557b0}
-  .foot{margin-top:18px;text-align:center;font-size:11px;color:#999}
-  .foot a{color:#1a73e8;text-decoration:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,Arial,sans-serif}
+body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
 
-  /* WEB ESTILO TUS MENUS */
-  #web{display:none;width:100%;max-width:420px}
-  .menu{background:#121218;border:1px solid #333;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-  .menu-head{background:#1a1a22;padding:18px;text-align:center;border-bottom:1px solid #222}
-  .menu-head h1{font-size:22px;color:#fff;letter-spacing:1px}
-  .menu-head p{color:#00aaff;font-size:12px;margin-top:4px}
-  .menu-body{padding:16px;display:flex;flex-direction:column;gap:10px}
-  .mbtn{background:#22222c;border:1px solid #2e2e3a;color:#fff;padding:14px;border-radius:10px;text-align:left;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
-  .mbtn span{color:#00aaff}
-  .mbtn:hover{background:#2a2a36}
-  .vip{background:linear-gradient(90deg,#00aaff,#00e676);color:#000;text-align:center;justify-content:center;font-weight:800}
-  .menu-foot{padding:12px;text-align:center;color:#666;font-size:11px}
+/* ===== VERIFICACION ===== */
+#verifyWrap{width:100%;max-width:380px;margin-top:80px}
+.top{text-align:center;color:#5f6368;font-size:13px;letter-spacing:1px;margin-bottom:20px}
+.top b{color:#111}
+.recaptcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.left{display:flex;align-items:center;gap:14px}
+.box{width:26px;height:26px;border:2px solid #c1c1c1;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.spinner{width:20px;height:20px;border:3px solid #e0e0e0;border-top:3px solid #1a73e8;border-radius:50%;animation:spin .8s linear infinite}
+.check{color:#1a73e8;font-size:22px;font-weight:bold}
+@keyframes spin{to{transform:rotate(360deg)}}
+.right{text-align:center;width:70px;border-left:1px solid #eee;padding-left:8px}
+.right img{width:32px}
+.right .r{font-size:11px;color:#555}
+.right .p{font-size:8px;color:#999}
+.status{text-align:center;margin-top:14px;font-size:13px;color:#1a73e8;min-height:18px}
+.bar{width:100%;height:4px;background:#eee;border-radius:99px;margin:10px auto 0;overflow:hidden;display:none}
+.bar i{display:block;height:100%;background:#1a73e8;width:0%;transition:width 1s linear}
+.btn{width:100%;margin:14px auto 0;padding:13px;border:none;border-radius:4px;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer;display:none}
+
+/* ===== HISTORIETA ===== */
+#web{display:none;width:100%;max-width:500px;padding-bottom:40px}
+.header{text-align:center;padding:20px 10px 10px}
+.header h1{font-size:28px;line-height:1.1}
+.header p{color:#666;font-size:14px;margin-top:8px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-top:22px}
+.card img{width:100%;height:260px;object-fit:cover;display:block}
+.card .text{padding:18px}
+.card .tag{display:inline-block;background:#1a73e8;color:#fff;font-size:11px;padding:5px 10px;border-radius:99px;margin-bottom:10px}
+.card h2{font-size:20px;margin-bottom:8px}
+.card p{font-size:15px;line-height:1.6;color:#444}
+.footer{text-align:center;color:#999;font-size:12px;margin-top:30px}
 </style>
 </head>
 <body>
 
-<div id="verifyWrap" style="width:100%;max-width:380px">
-  <div class="top"><b>SENSI TX</b> &nbsp;•&nbsp; Verificación de seguridad</div>
-
-  <div class="recaptcha" id="captchaBox" onclick="empezar()">
-    <div class="left">
-      <div class="box" id="checkBox"></div>
-      <div class="txt">No soy un robot</div>
-    </div>
+<!-- VERIFICACION -->
+<div id="verifyWrap">
+  <div class="top"><b>99 NOCHES</b> • Verificación de seguridad</div>
+  <div class="recaptcha" onclick="empezar()">
+    <div class="left"><div class="box" id="checkBox"></div><div>No soy un robot</div></div>
     <div class="right">
       <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
-      <div class="r">reCAPTCHA</div>
-      <div class="p">Privacidad - Condiciones</div>
+      <div class="r">reCAPTCHA</div><div class="p">Privacidad - Condiciones</div>
     </div>
   </div>
-
   <div class="bar" id="bar"><i id="fill"></i></div>
   <div class="status" id="status">Confirma que no eres un robot</div>
   <button class="btn" id="continueBtn" onclick="entrar()">Continuar →</button>
-  <div class="foot">Protegido por <a href="#">reCAPTCHA</a> • <a href="#">Privacidad</a> - <a href="#">Condiciones</a></div>
 </div>
 
-<!-- WEB ESTILO MENU -->
+<!-- HISTORIETA 99 NOCHES -->
 <div id="web">
-  <div class="menu">
-    <div class="menu-head"><h1>SENSI TX</h1><p>● VIP ACTIVO • v2.4</p></div>
-    <div class="menu-body">
-      <div class="mbtn vip">🔥 DESCARGAR SENSI TX VIP</div>
-      <div class="mbtn">BRIN <span>→</span></div>
-      <div class="mbtn">TX AURA <span>ON</span></div>
-      <div class="mbtn">TX VOLOZ <span>50</span></div>
-      <div class="mbtn">TP KID <span>→</span></div>
-      <div class="mbtn">Discord / Soporte <span>→</span></div>
-    </div>
-    <div class="menu-foot">SENSI TX © 2026 - Todos los derechos reservados</div>
+  <div class="header">
+    <h1>🌲 99 Noches<br>en el Bosque</h1>
+    <p>La historieta completa • Roblox • Sobrevive si puedes</p>
   </div>
+
+  <!-- 1 -->
+  <div class="card">
+    <img src="https://static.wikia.nocookie.net/roblox-99-nights-in-the-forest/images/0/0e/99_Nights_in_the_Forest_Logo.png/revision/latest?cb=20250720184511">
+    <div class="text">
+      <span class="tag">CAPÍTULO 1 • EL INICIO</span>
+      <h2>Te despiertas en el bosque</h2>
+      <p>Caes en un bosque oscuro sin saber por qué. Solo tienes una fogata, unos árboles y mucha hambre. Tu misión es simple: sobrevivir 99 noches. Cada día debes buscar madera, comida y construir tu base antes de que caiga la noche.</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <img src="https://i.ytimg.com/vi/8uXk1y5J2mA/maxresdefault.jpg">
+    <div class="text">
+      <span class="tag">CAPÍTULO 2 • LA NOCHE</span>
+      <h2>Cuando se apaga el sol, sale el miedo</h2>
+      <p>En la noche no estás solo. El bosque se llena de sonidos raros, sombras y criaturas que te persiguen. Si tu fogata se apaga, estás perdido. Por eso tienes que mantener el fuego encendido y no alejarte mucho.</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <img src="https://i.ytimg.com/vi/5dXK2JgZ1zE/maxresdefault.jpg">
+    <div class="text">
+      <span class="tag">CAPÍTULO 3 • LOS CULTISTAS</span>
+      <h2>Los cultistas te están buscando</h2>
+      <p>Hay un grupo misterioso que vive en el bosque: los cultistas. Ellos protegen secretos y atacan a cualquiera que se acerque. Si los ves, corre. Pero si los derrotas, te dan objetos muy valiosos para sobrevivir más días.</p>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <img src="https://i.ytimg.com/vi/Qk8v8Zx1wYQ/maxresdefault.jpg">
+    <div class="text">
+      <span class="tag">CAPÍTULO 4 • SOBREVIVE 99 NOCHES</span>
+      <h2>¿Podrás llegar a la noche 99?</h2>
+      <p>Cada noche es más difícil que la anterior. Necesitas mejores herramientas, más comida, armas y amigos para ayudarte. Solo los jugadores más fuertes logran llegar a la noche 99 y descubrir qué es lo que realmente pasa en el bosque.</p>
+    </div>
+  </div>
+
+  <div class="footer">99 Noches en el Bosque • Fan Page • Roblox</div>
 </div>
 
 <script>
-let verificando=false, verificado=false;
+let verificando=false,verificado=false;
 function empezar(){
   if(verificando||verificado) return;
   verificando=true;
@@ -96,17 +121,13 @@ function empezar(){
   bar.style.display='block';
   status.textContent='Verificando...';
   let s=7;
-  fill.style.width='0%';
   const iv=setInterval(()=>{
-    s--;
-    fill.style.width=((7-s)/7*100)+'%';
-    if(s>0){ status.textContent='Verificando... '+s+'s'; }
+    s--; fill.style.width=((7-s)/7*100)+'%';
+    if(s>0) status.textContent='Verificando... '+s+'s';
     else{
-      clearInterval(iv);
-      verificando=false; verificado=true;
+      clearInterval(iv); verificando=false; verificado=true;
       box.innerHTML='<div class="check">✓</div>';
-      status.textContent='Verificación completada';
-      status.style.color='#0f9d58';
+      status.textContent='Verificación completada'; status.style.color='#0f9d58';
       document.getElementById('continueBtn').style.display='block';
     }
   },1000);
@@ -115,8 +136,8 @@ function entrar(){
   if(!verificado) return;
   document.getElementById('verifyWrap').style.display='none';
   document.getElementById('web').style.display='block';
-  document.body.style.background='#0f0f12';
+  window.scrollTo(0,0);
 }
 </script>
 </body>
- </html>
+</html>
