@@ -5,96 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SENSI TX - Verificación</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0f0f12;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-  .card{background:#1a1a20;border:1px solid #333;border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center}
-  .card h1{font-size:22px;margin-bottom:6px}
-  .card p{color:#aaa;font-size:14px;margin-bottom:20px}
-  .captcha-box{background:#22222b;border:1px solid #333;border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;user-select:none}
-  .captcha-box.disabled{opacity:.6;pointer-events:none}
-  .check{width:28px;height:28px;min-width:28px;border:2px solid #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;background:#111}
-  .check.done{background:#00c853;border-color:#00c853}
-  .check.loading{border-color:#00aaff}
-  .spinner{width:20px;height:20px;border:3px solid #333;border-top:3px solid #00aaff;border-radius:50%;animation:spin 0.7s linear infinite}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,Arial,sans-serif}
+  body{background:#f9f9f9;color:#111;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .top{position:absolute;top:20px;left:0;right:0;text-align:center;color:#5f6368;font-size:13px;letter-spacing:1px}
+  .top b{color:#111}
+  /* CAJA REAL DE RECAPTCHA */
+  .recaptcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08);width:100%;max-width:380px;padding:12px 12px 12px 14px;display:flex;align-items:center;justify-content:space-between}
+  .left{display:flex;align-items:center;gap:14px;cursor:pointer}
+  .box{width:26px;height:26px;border:2px solid #c1c1c1;border-radius:2px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .box:hover{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.15)}
+  .box .spinner{width:20px;height:20px;border:3px solid #e0e0e0;border-top:3px solid #1a73e8;border-radius:50%;animation:spin .8s linear infinite}
+  .box .check{color:#1a73e8;font-size:22px;font-weight:bold;line-height:1}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .captcha-text{font-size:15px}
-  .captcha-text small{display:block;color:#888;font-size:11px;margin-top:2px}
-  .status{margin-top:16px;font-size:13px;color:#00aaff;min-height:20px}
-  .btn{margin-top:16px;width:100%;padding:14px;border:none;border-radius:12px;background:#00aaff;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;display:none}
-  .btn:hover{background:#0095e0}
-  #web{display:none;width:100%;max-width:600px;text-align:center}
-  #web h1{font-size:32px;margin-bottom:10px}
-  #web p{color:#aaa}
-  .hidden{display:none !important}
+  .txt{font-size:15px;color:#111}
+  .right{text-align:center;width:70px;flex-shrink:0;border-left:1px solid #eee;padding-left:8px}
+  .right img{width:32px;height:32px;opacity:.9}
+  .right .r{font-size:11px;color:#555;line-height:1.1}
+  .right .p{font-size:8px;color:#999;margin-top:3px}
+  .status{text-align:center;margin-top:14px;font-size:13px;color:#1a73e8;min-height:18px}
+  .bar{width:100%;max-width:380px;height:4px;background:#eee;border-radius:99px;margin:10px auto 0;overflow:hidden;display:none}
+  .bar i{display:block;height:100%;background:#1a73e8;width:0%;transition:width 1s linear}
+  .btn{width:100%;max-width:380px;margin:14px auto 0;padding:13px;border:none;border-radius:4px;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer;display:none}
+  .btn:hover{background:#1557b0}
+  .foot{margin-top:18px;text-align:center;font-size:11px;color:#999}
+  .foot a{color:#1a73e8;text-decoration:none}
+
+  /* WEB ESTILO TUS MENUS */
+  #web{display:none;width:100%;max-width:420px}
+  .menu{background:#121218;border:1px solid #333;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .menu-head{background:#1a1a22;padding:18px;text-align:center;border-bottom:1px solid #222}
+  .menu-head h1{font-size:22px;color:#fff;letter-spacing:1px}
+  .menu-head p{color:#00aaff;font-size:12px;margin-top:4px}
+  .menu-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+  .mbtn{background:#22222c;border:1px solid #2e2e3a;color:#fff;padding:14px;border-radius:10px;text-align:left;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+  .mbtn span{color:#00aaff}
+  .mbtn:hover{background:#2a2a36}
+  .vip{background:linear-gradient(90deg,#00aaff,#00e676);color:#000;text-align:center;justify-content:center;font-weight:800}
+  .menu-foot{padding:12px;text-align:center;color:#666;font-size:11px}
 </style>
 </head>
 <body>
 
-<!-- PANTALLA DE VERIFICACION -->
-<div class="card" id="verifyCard">
-  <h1>SENSI TX</h1>
-  <p>Verifica que no eres un robot para continuar</p>
+<div id="verifyWrap" style="width:100%;max-width:380px">
+  <div class="top"><b>SENSI TX</b> &nbsp;•&nbsp; Verificación de seguridad</div>
 
-  <div class="captcha-box" id="captchaBox" onclick="empezarVerificacion()">
-    <div class="check" id="checkBox"></div>
-    <div class="captcha-text">No soy un robot<small>Verificación de seguridad</small></div>
+  <div class="recaptcha" id="captchaBox" onclick="empezar()">
+    <div class="left">
+      <div class="box" id="checkBox"></div>
+      <div class="txt">No soy un robot</div>
+    </div>
+    <div class="right">
+      <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
+      <div class="r">reCAPTCHA</div>
+      <div class="p">Privacidad - Condiciones</div>
+    </div>
   </div>
 
-  <div class="status" id="status"></div>
-
-  <button class="btn" id="continueBtn" onclick="entrarWeb()">Continuar</button>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div class="status" id="status">Confirma que no eres un robot</div>
+  <button class="btn" id="continueBtn" onclick="entrar()">Continuar →</button>
+  <div class="foot">Protegido por <a href="#">reCAPTCHA</a> • <a href="#">Privacidad</a> - <a href="#">Condiciones</a></div>
 </div>
 
-<!-- TU WEB (SE MUESTRA DESPUES) -->
+<!-- WEB ESTILO MENU -->
 <div id="web">
-  <h1>Bienvenido a SENSI TX 🔥</h1>
-  <p>Aquí va tu contenido, links, descargas, etc.</p>
-  <br>
-  <a href="#" style="color:#00aaff">Ejemplo: Descargar Script</a>
+  <div class="menu">
+    <div class="menu-head"><h1>SENSI TX</h1><p>● VIP ACTIVO • v2.4</p></div>
+    <div class="menu-body">
+      <div class="mbtn vip">🔥 DESCARGAR SENSI TX VIP</div>
+      <div class="mbtn">BRIN <span>→</span></div>
+      <div class="mbtn">TX AURA <span>ON</span></div>
+      <div class="mbtn">TX VOLOZ <span>50</span></div>
+      <div class="mbtn">TP KID <span>→</span></div>
+      <div class="mbtn">Discord / Soporte <span>→</span></div>
+    </div>
+    <div class="menu-foot">SENSI TX © 2026 - Todos los derechos reservados</div>
+  </div>
 </div>
 
 <script>
-  let verificando = false;
-  let verificado = false;
-
-  function empezarVerificacion(){
-    if(verificando || verificado) return;
-    verificando = true;
-
-    const box = document.getElementById('captchaBox');
-    const check = document.getElementById('checkBox');
-    const status = document.getElementById('status');
-
-    box.classList.add('disabled');
-    check.classList.add('loading');
-    check.innerHTML = '<div class="spinner"></div>';
-    status.textContent = 'Verificando... por favor espera 7 segundos';
-
-    let segundos = 7;
-    const intervalo = setInterval(()=>{
-      segundos--;
-      if(segundos > 0){
-        status.textContent = 'Verificando... ' + segundos + 's';
-      } else {
-        clearInterval(intervalo);
-        verificando = false;
-        verificado = true;
-        check.classList.remove('loading');
-        check.classList.add('done');
-        check.innerHTML = '✓';
-        status.textContent = 'Verificación completada';
-        status.style.color = '#00c853';
-        document.getElementById('continueBtn').style.display = 'block';
-      }
-    }, 1000);
-  }
-
-  function entrarWeb(){
-    if(!verificado) return;
-    document.getElementById('verifyCard').classList.add('hidden');
-    document.getElementById('web').style.display = 'block';
-  }
+let verificando=false, verificado=false;
+function empezar(){
+  if(verificando||verificado) return;
+  verificando=true;
+  const box=document.getElementById('checkBox');
+  const status=document.getElementById('status');
+  const bar=document.getElementById('bar');
+  const fill=document.getElementById('fill');
+  box.innerHTML='<div class="spinner"></div>';
+  bar.style.display='block';
+  status.textContent='Verificando...';
+  let s=7;
+  fill.style.width='0%';
+  const iv=setInterval(()=>{
+    s--;
+    fill.style.width=((7-s)/7*100)+'%';
+    if(s>0){ status.textContent='Verificando... '+s+'s'; }
+    else{
+      clearInterval(iv);
+      verificando=false; verificado=true;
+      box.innerHTML='<div class="check">✓</div>';
+      status.textContent='Verificación completada';
+      status.style.color='#0f9d58';
+      document.getElementById('continueBtn').style.display='block';
+    }
+  },1000);
+}
+function entrar(){
+  if(!verificado) return;
+  document.getElementById('verifyWrap').style.display='none';
+  document.getElementById('web').style.display='block';
+  document.body.style.background='#0f0f12';
+}
 </script>
-
 </body>
-  </html>
+ </html>
