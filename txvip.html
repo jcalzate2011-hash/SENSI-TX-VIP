@@ -35,10 +35,8 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
 .card h2{font-size:20px;margin-bottom:8px}
 .card p{font-size:15px;line-height:1.6;color:#444}
 .footer{text-align:center;color:#999;font-size:12px;margin-top:30px}
-
-/* BOTON NUEVO */
 .reserve-btn{width:100%;margin-top:22px;padding:16px;border:none;border-radius:14px;background:#87CEEB;color:#003a5a;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 15px rgba(135,206,235,.6)}
-.reserve-btn:active{transform:scale(.98)}
+.executor-btn{display:block;width:100%;margin-top:12px;padding:16px;border-radius:14px;background:#1a73e8;color:#fff;font-size:17px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 15px rgba(26,115,232,.4)}
 </style>
 </head>
 <body>
@@ -47,10 +45,7 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
   <div class="top"><b>TX</b> • Verificación de seguridad</div>
   <div class="recaptcha" onclick="empezar()">
     <div class="left"><div class="box" id="checkBox"></div><div>No soy un robot</div></div>
-    <div class="right">
-      <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
-      <div class="r">reCAPTCHA</div><div class="p">Privacidad - Condiciones</div>
-    </div>
+    <div class="right"><img src="https://www.gstatic.com/recaptcha/api2/logo_48.png"><div class="r">reCAPTCHA</div><div class="p">Privacidad - Condiciones</div></div>
   </div>
   <div class="bar" id="bar"><i id="fill"></i></div>
   <div class="status" id="status">Confirma que no eres un robot</div>
@@ -58,34 +53,15 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
 </div>
 
 <div id="web">
-  <div class="header">
-    <h1>🌲 99 Noches<br>en el Bosque</h1>
-    <p>La historieta completa • Roblox • Sobrevive si puedes</p>
-  </div>
+  <div class="header"><h1>🌲 99 Noches<br>en el Bosque</h1><p>La historieta completa • Roblox • Sobrevive si puedes</p></div>
+  <div class="card"><img src="https://gmedia.playstation.com/is/image/SIEPDC/Roblox-99-nights-in-the-forest-screenshot-01-en-01apr26?$800px--t$"><div class="text"><span class="tag">CAPÍTULO 1 • EL INICIO</span><h2>Te despiertas en el bosque</h2><p>Caes en un bosque oscuro sin saber por qué. Solo tienes una fogata, unos árboles y mucha hambre. Tu misión es simple: sobrevivir 99 noches. Cada día debes buscar madera, comida y construir tu base antes de que caiga la noche.</p></div></div>
+  <div class="card"><img src="https://avatars.mds.yandex.net/get-games/1881957/2a0000019e080a38517ea136cfba2b6666be/pjpg464x261"><div class="text"><span class="tag">CAPÍTULO 2 • LA NOCHE</span><h2>Cuando se apaga el sol, sale el miedo</h2><p>En la noche no estás solo. El bosque se llena de sonidos raros, sombras y el ciervo que te persigue. Si tu fogata se apaga, estás perdido. Por eso tienes que mantener el fuego encendido y no alejarte mucho de tu base.</p></div></div>
+  <div class="card"><img src="https://99nights.net/images/guides/basic-survival-base.jpg"><div class="text"><span class="tag">CAPÍTULO 3 • TU BASE</span><h2>Construye para no morir</h2><p>Tu base es todo. Con madera haces paredes, camas, fogata, huerta y cofres. Si no tienes base, los cultistas y los monstruos te agarran fácil. Mientras más días pases, más fuerte tiene que ser tu base.</p></div></div>
 
-  <div class="card">
-    <img src="https://gmedia.playstation.com/is/image/SIEPDC/Roblox-99-nights-in-the-forest-screenshot-01-en-01apr26?$800px--t$">
-    <div class="text"><span class="tag">CAPÍTULO 1 • EL INICIO</span><h2>Te despiertas en el bosque</h2><p>Caes en un bosque oscuro sin saber por qué. Solo tienes una fogata, unos árboles y mucha hambre. Tu misión es simple: sobrevivir 99 noches. Cada día debes buscar madera, comida y construir tu base antes de que caiga la noche.</p></div>
-  </div>
-
-  <div class="card">
-    <img src="https://avatars.mds.yandex.net/get-games/1881957/2a0000019e080a38517ea136cfba2b6666be/pjpg464x261">
-    <div class="text"><span class="tag">CAPÍTULO 2 • LA NOCHE</span><h2>Cuando se apaga el sol, sale el miedo</h2><p>En la noche no estás solo. El bosque se llena de sonidos raros, sombras y el ciervo que te persigue. Si tu fogata se apaga, estás perdido. Por eso tienes que mantener el fuego encendido y no alejarte mucho de tu base.</p></div>
-  </div>
-
-  <div class="card">
-    <img src="https://99nights.net/images/guides/basic-survival-base.jpg">
-    <div class="text"><span class="tag">CAPÍTULO 3 • TU BASE</span><h2>Construye para no morir</h2><p>Tu base es todo. Con madera haces paredes, camas, fogata, huerta y cofres. Si no tienes base, los cultistas y los monstruos te agarran fácil. Mientras más días pases, más fuerte tiene que ser tu base.</p></div>
-  </div>
-
-  <!-- BOTON DONDE MARCASTE -->
   <button class="reserve-btn" onclick="copiarScript()">📋 Reserve script</button>
+  <a class="executor-btn" href="https://deltaexecutor.com.br/" target="_blank">⚡ Executor</a>
 
-  <div class="card">
-    <img src="https://i.ytimg.com/vi/mdu5Jypc9W8/hqdefault.jpg">
-    <div class="text"><span class="tag">CAPÍTULO 4 • SOBREVIVE 99 NOCHES</span><h2>¿Podrás llegar a la noche 99?</h2><p>Cada noche es más difícil que la anterior. Necesitas mejores herramientas, más comida, armas y amigos para ayudarte. Solo los jugadores más fuertes logran llegar a la noche 99 y descubrir qué es lo que realmente pasa en el bosque.</p></div>
-  </div>
-
+  <div class="card"><img src="https://i.ytimg.com/vi/mdu5Jypc9W8/hqdefault.jpg"><div class="text"><span class="tag">CAPÍTULO 4 • SOBREVIVE 99 NOCHES</span><h2>¿Podrás llegar a la noche 99?</h2><p>Cada noche es más difícil que la anterior. Necesitas mejores herramientas, más comida, armas y amigos para ayudarte. Solo los jugadores más fuertes logran llegar a la noche 99 y descubrir qué es lo que realmente pasa en el bosque.</p></div></div>
   <div class="footer">TX • 99 Noches en el Bosque • Roblox</div>
 </div>
 
@@ -105,12 +81,7 @@ function empezar(){
   const iv=setInterval(()=>{
     s--; fill.style.width=((7-s)/7*100)+'%';
     if(s>0) status.textContent='Verificando... '+s+'s';
-    else{
-      clearInterval(iv); verificando=false; verificado=true;
-      box.innerHTML='<div class="check">✓</div>';
-      status.textContent='Verificación completada'; status.style.color='#0f9d58';
-      document.getElementById('continueBtn').style.display='block';
-    }
+    else{ clearInterval(iv); verificando=false; verificado=true; box.innerHTML='<div class="check">✓</div>'; status.textContent='Verificación completada'; status.style.color='#0f9d58'; document.getElementById('continueBtn').style.display='block'; }
   },1000);
 }
 function entrar(){
@@ -120,10 +91,309 @@ function entrar(){
   window.scrollTo(0,0);
 }
 function copiarScript(){
-  const script = 'loadstring(game:HttpGet("https://tu-link-de-tu-script"))()';
-  navigator.clipboard.writeText(script);
-  alert('Script copiado ✅ Pégalo en tu executor');
+  navigator.clipboard.writeText(SCRIPT).catch(()=>{});
 }
-</script>
-</body>
-</html>
+const SCRIPT = `-- SENSI TX v2.4 FINAL - BRIN > AURA > TX AURA + BARRA RADIO 10-500
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local Lighting = game:GetService("Lighting")
+local Workspace = game:GetService("Workspace")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+if PlayerGui:FindFirstChild("SENSI_TX") then PlayerGui:FindFirstChild("SENSI_TX"):Destroy() end
+local TEMA = {Fondo = Color3.fromRGB(18, 18, 22),Panel = Color3.fromRGB(28, 28, 35),PanelHover = Color3.fromRGB(40, 40, 50),Acento = Color3.fromRGB(0, 170, 255),Texto = Color3.fromRGB(240, 240, 245),TextoSub = Color3.fromRGB(150, 150, 160),Exito = Color3.fromRGB(0, 200, 100),Peligro = Color3.fromRGB(220, 60, 60),Borde = Color3.fromRGB(50, 50, 65),}
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SENSI_TX"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = PlayerGui
+local ghostOn = false
+local menuAbierto = false
+local flotanteOculto = false
+local brinAbierto = false
+local jumpAbierto = false
+local wallMenuAbierto = false
+local visualMenuAbierto = false
+local killAuraOn = false
+local killAuraRange = 15
+local infiniteJumpOn = false
+local velocidadActual = 50
+local velocidadActiva = false
+local conexVel
+local function aplicarVelocidad()
+    local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+    if hum then hum.WalkSpeed = velocidadActual end
+end
+local function iniciarVelocidad()
+    if conexVel then conexVel:Disconnect() end
+    conexVel = RunService.Heartbeat:Connect(function()
+        if not velocidadActiva then return end
+        aplicarVelocidad()
+    end)
+end
+local function detenerVelocidad()
+    if conexVel then conexVel:Disconnect() conexVel = nil end
+    local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+    if hum then hum.WalkSpeed = 16 end
+end
+local function setVelocidad(v)
+    velocidadActual = math.clamp(v, 10, 150)
+    if velocidadActiva then aplicarVelocidad() end
+end
+local function setVelocidadActiva(a)
+    velocidadActiva = a
+    if a then iniciarVelocidad() aplicarVelocidad() else detenerVelocidad() end
+end
+local camera = workspace.CurrentCamera
+local flying = false
+local flySpeed = 50
+local linearVelocity, alignOrientation, attachment
+local flyHumanoid, flyRootPart
+local function getFlyParts()
+    local char = player.Character
+    if not char then return nil, nil end
+    flyHumanoid = char:FindFirstChildOfClass("Humanoid")
+    flyRootPart = char:FindFirstChild("HumanoidRootPart")
+    return flyHumanoid, flyRootPart
+end
+local function startFlying()
+    local humanoid, rootPart = getFlyParts()
+    if not humanoid or not rootPart then return end
+    flying = true
+    if linearVelocity then linearVelocity:Destroy() end
+    if alignOrientation then alignOrientation:Destroy() end
+    if attachment then attachment:Destroy() end
+    attachment = Instance.new("Attachment", rootPart)
+    linearVelocity = Instance.new("LinearVelocity")
+    linearVelocity.Attachment0 = attachment
+    linearVelocity.MaxForce = 9e9
+    linearVelocity.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+    linearVelocity.Parent = rootPart
+    alignOrientation = Instance.new("AlignOrientation")
+    alignOrientation.Attachment0 = attachment
+    alignOrientation.Mode = Enum.OrientationAlignmentMode.OneAttachment
+    alignOrientation.RigidityEnabled = true
+    alignOrientation.Parent = rootPart
+    humanoid.PlatformStand = true
+end
+local function stopFlying()
+    flying = false
+    if linearVelocity then linearVelocity:Destroy() linearVelocity = nil end
+    if alignOrientation then alignOrientation:Destroy() alignOrientation = nil end
+    if attachment then attachment:Destroy() attachment = nil end
+    local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+    if humanoid then humanoid.PlatformStand = false end
+end
+local function setFlying(active)
+    if active then startFlying() else stopFlying() end
+end
+RunService.Heartbeat:Connect(function()
+    if flying and linearVelocity and alignOrientation then
+        alignOrientation.CFrame = camera.CFrame
+        local humanoid = flyHumanoid or (player.Character and player.Character:FindFirstChildOfClass("Humanoid"))
+        if not humanoid then return end
+        local moveDir = humanoid.MoveDirection
+        if moveDir.Magnitude > 0.1 then
+            local direction = (camera.CFrame.LookVector * moveDir.Z) + (camera.CFrame.RightVector * moveDir.X)
+            linearVelocity.VectorVelocity = direction * flySpeed
+        else
+            linearVelocity.VectorVelocity = Vector3.new(0, 0, 0)
+        end
+    end
+end)
+local wallActivo = false
+local conexWall
+local function iniciarWall()
+    if conexWall then conexWall:Disconnect() end
+    conexWall = RunService.Stepped:Connect(function()
+        if not wallActivo then return end
+        local char = player.Character
+        if not char then return end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+        local params = RaycastParams.new()
+        params.FilterType = Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances = {char}
+        local resultado = workspace:Raycast(hrp.Position, Vector3.new(0, -6, 0), params)
+        local piso = resultado and resultado.Instance or nil
+        for _, p in ipairs(char:GetDescendants()) do
+            if p:IsA("BasePart") then
+                if piso and (p == piso or piso:IsDescendantOf(p)) then p.CanCollide = true else p.CanCollide = false end
+            end
+        end
+    end)
+end
+local function detenerWall()
+    if conexWall then conexWall:Disconnect() conexWall = nil end
+    local char = player.Character
+    if char then for _, p in ipairs(char:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide = true end end end
+end
+local function setWall(a)
+    wallActivo = a
+    if a then iniciarWall() else detenerWall() end
+end
+local noFogActivo = false
+local conexNoFog
+local ajustesNoFog = nil
+local ultimoNoFog = 0
+local function guardarAjustesFog()
+    if ajustesNoFog then return end
+    ajustesNoFog = { FogStart = Lighting.FogStart, FogEnd = Lighting.FogEnd, FogColor = Lighting.FogColor, }
+    for _, obj in ipairs(Lighting:GetChildren()) do
+        if obj:IsA("Atmosphere") then ajustesNoFog["Atmosphere_" .. obj.Name] = obj.Density end
+    end
+end
+local function aplicarNoFog()
+    guardarAjustesFog()
+    pcall(function() Lighting.FogStart = 0 Lighting.FogEnd = 1000000 Lighting.FogColor = Color3.fromRGB(255, 255, 255) end)
+    for _, obj in ipairs(Lighting:GetChildren()) do
+        if obj:IsA("Atmosphere") then pcall(function() obj.Density = 0 end) end
+    end
+end
+local function restaurarFog()
+    if not ajustesNoFog then return end
+    pcall(function() Lighting.FogStart = ajustesNoFog.FogStart Lighting.FogEnd = ajustesNoFog.FogEnd Lighting.FogColor = ajustesNoFog.FogColor end)
+    for _, obj in ipairs(Lighting:GetChildren()) do
+        if obj:IsA("Atmosphere") then
+            local key = "Atmosphere_" .. obj.Name
+            if ajustesNoFog[key] then pcall(function() obj.Density = ajustesNoFog[key] end) end
+        end
+    end
+    ajustesNoFog = nil
+end
+local function iniciarNoFog()
+    if conexNoFog then conexNoFog:Disconnect() end
+    conexNoFog = RunService.Heartbeat:Connect(function()
+        if not noFogActivo then return end
+        if tick() - ultimoNoFog < 0.5 then return end
+        ultimoNoFog = tick()
+        aplicarNoFog()
+    end)
+end
+local function setNoFog(active)
+    noFogActivo = active
+    if active then iniciarNoFog() aplicarNoFog()
+    else if conexNoFog then conexNoFog:Disconnect() conexNoFog = nil end restaurarFog() end
+end
+local optimizacionActiva = false
+local ajustesOpt = {}
+local particulasGuardadas = {}
+local function guardarAjustesOpt()
+    if next(ajustesOpt) then return end
+    ajustesOpt = { GlobalShadows = Lighting.GlobalShadows, Brightness = Lighting.Brightness, FogEnd = Lighting.FogEnd, }
+    for _, obj in ipairs(Lighting:GetChildren()) do
+        if obj:IsA("Atmosphere") then ajustesOpt["Atm_" .. obj.Name] = obj.Density end
+    end
+end
+local function aplicarOptimizacion()
+    guardarAjustesOpt()
+    pcall(function() Lighting.GlobalShadows = false end)
+    pcall(function() Lighting.FogEnd = 500 end)
+    for _, obj in ipairs(Lighting:GetChildren()) do
+        if obj:IsA("Atmosphere") then pcall(function() obj.Density = 0 end) end
+    end
+    particulasGuardadas = {}
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("ParticleEmitter") or obj:IsA("Smoke") or obj:IsA("Fire") or obj:IsA("Sparkles") then
+            if obj.Enabled then particulasGuardadas[obj] = true end
+            pcall(function() obj.Enabled = false end)
+        end
+    end
+end
+local function restaurarOptimizacion()
+    if not next(ajustesOpt) then return end
+    pcall(function() Lighting.GlobalShadows = ajustesOpt.GlobalShadows Lighting.Brightness = ajustesOpt.Brightness Lighting.FogEnd = ajustesOpt.FogEnd end)
+    for _, obj in ipairs(Lighting:GetChildren()) do
+        if obj:IsA("Atmosphere") then
+            local key = "Atm_" .. obj.Name
+            if ajustesOpt[key] then pcall(function() obj.Density = ajustesOpt[key] end) end
+        end
+    end
+    for obj, _ in pairs(particulasGuardadas) do pcall(function() if obj and obj.Parent then obj.Enabled = true end end) end
+    particulasGuardadas = {}
+    ajustesOpt = {}
+end
+local function iniciarOptimizacion()
+    aplicarOptimizacion()
+    task.spawn(function()
+        while optimizacionActiva do
+            task.wait(2)
+            if optimizacionActiva then
+                pcall(function() Lighting.GlobalShadows = false end)
+                for _, obj in ipairs(Lighting:GetChildren()) do
+                    if obj:IsA("Atmosphere") then pcall(function() obj.Density = 0 end) end
+                end
+            end
+        end
+    end)
+end
+local function setOptimizacion(active)
+    optimizacionActiva = active
+    if active then iniciarOptimizacion() else restaurarOptimizacion() end
+end
+local Info = { Server = {}, Me = {}, Players = {}, Game = {}, }
+local function actualizarServer()
+    local info = {}
+    pcall(function() info.PlaceId = game.PlaceId end)
+    pcall(function() info.GameId = game.GameId end)
+    pcall(function() info.JobId = game.JobId end)
+    pcall(function() info.PlaceVersion = game.PlaceVersion end)
+    pcall(function() info.MaxPlayers = Players.MaxPlayers end)
+    pcall(function() info.PlayerCount = #Players:GetPlayers() end)
+    pcall(function() info.StreamingEnabled = workspace.StreamingEnabled end)
+    pcall(function() info.ServerTime = workspace.DistributedGameTime end)
+    Info.Server = info
+end
+local function actualizarMe()
+    local info = {}
+    pcall(function()
+        info.Name = player.Name
+        info.DisplayName = player.DisplayName
+        info.UserId = player.UserId
+        info.AccountAge = player.AccountAge
+        info.Team = player.Team and player.Team.Name or "Sin equipo"
+    end)
+    local char = player.Character
+    if char then
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if hum then info.Health = hum.Health info.MaxHealth = hum.MaxHealth info.WalkSpeed = hum.WalkSpeed info.JumpPower = hum.JumpPower end
+        if hrp then info.Position = hrp.Position end
+    end
+    Info.Me = info
+end
+local function actualizarPlayers()
+    local lista = {}
+    for _, jugador in ipairs(Players:GetPlayers()) do
+        table.insert(lista, { Name = jugador.Name, DisplayName = jugador.DisplayName, UserId = jugador.UserId, Team = jugador.Team and jugador.Team.Name or "Sin equipo", AccountAge = jugador.AccountAge, IsLocal = (jugador == player) })
+    end
+    Info.Players = lista
+end
+local function actualizarGame()
+    local info = {}
+    pcall(function()
+        local ok, productInfo = pcall(function() return MarketplaceService:GetProductInfo(game.PlaceId, Enum.InfoType.Asset) end)
+        if ok and productInfo then
+            info.GameName = productInfo.Name
+            info.CreatorName = productInfo.Creator and productInfo.Creator.Name or "Desconocido"
+            info.Description = productInfo.Description
+            info.Updated = productInfo.Updated
+            info.Created = productInfo.Created
+        end
+    end)
+    Info.Game = info
+end
+local function actualizarTodo() actualizarServer() actualizarMe() actualizarPlayers() end
+task.spawn(function() while true do actualizarTodo() task.wait(1) end end)
+task.spawn(function() while true do actualizarGame() task.wait(30) end end
+)
+local function formatServerInfo()
+    local s = Info.Server
+    return "PlaceId: " .. tostring(s.PlaceId or "?") .. "\\nGameId: " .. tostring(s.GameId or "?") .. "\\nJobId: " .. tostring(s.JobId or "?") .. "\\nVersión: " .. tostring(s.PlaceVersion or "?") .. "\\nJugadores: " .. tostring(s.PlayerCount or 0) .. "/" .. tostring(s.MaxPlayers or 0) .. "\\nStreaming: " .. tostring(s.StreamingEnabled) .. "\\nTiempo servidor: " .. string.format("%.0f", s.ServerTime or 0) .. "s"
+end
+local function formatMyInfo()
+    local m = Info.Me
+    local texto = "Nombre: " .. tostring(m.Name or "?") .. "\\nUserId: " .. tostring(m.UserId or "?
