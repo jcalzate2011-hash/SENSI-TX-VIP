@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SENSI TX VIP</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
-
-/* INTRO */
 #intro{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:10;animation:introOut .5s ease 3.2s forwards}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 .intro-text{font-size:48px;font-weight:900;text-align:center;line-height:1;filter:blur(20px);opacity:0;animation:claridad 2.8s ease forwards}
@@ -17,110 +15,79 @@ body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center
 @keyframes claridad{0%{filter:blur(20px);opacity:0;transform:scale(1.4)}60%{filter:blur(4px);opacity:1;transform:scale(1)}100%{filter:blur(0);opacity:1}}
 .particula{position:absolute;width:8px;height:8px;border-radius:50%;animation:dispersar 3s ease forwards}
 @keyframes dispersar{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
-
-/* CONTENIDO */
-#main{display:none;width:100%;max-width:400px;text-align:center}
-h1{font-size:36px;line-height:1}
-h1 b{color:#ff0000}
-p{color:#aaa;font-size:14px;margin:12px 0 22px;line-height:1.5}
-
-/* BOTON CON CUADRITO */
-.btn-tiktok{width:100%;background:#ff0000;color:#fff;border:none;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 18px;cursor:pointer;min-height:64px}
-.btn-tiktok:active{background:#cc0000}
-.btn-tiktok .texto{font-size:18px;font-weight:900;text-align:left;line-height:1.2}
-.btn-tiktok .texto small{font-size:12px;font-weight:400;opacity:.9}
-
-/* ESTE ES EL CUADRITO QUE MARCASTE EN AZUL */
-.cuadrito{width:64px;height:64px;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.cuadrito .caja{width:28px;height:28px;border:2px solid #c1c1c1;display:flex;align-items:center;justify-content:center;background:#fff}
-.spinner{width:20px;height:20px;border:3px solid #e0e0e0;border-top:3px solid #1a73e8;border-radius:50%;animation:spin .8s linear infinite}
-.check{color:#0f9d58;font-size:22px;font-weight:900}
+#main{display:none;width:100%;max-width:380px;text-align:center}
+.top{color:#5f6368;font-size:13px;letter-spacing:1px;margin-bottom:18px}
+.top b{color:#fff;opacity:.7}
+.captcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;touch-action:manipulation;min-height:74px;text-align:left}
+.izq{display:flex;align-items:center;gap:14px}
+.caja{width:40px;height:40px;border:2px solid #c1c1c1;border-radius:2px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0;position:relative;overflow:hidden}
+/* TEXTO NEGRO PERO MEDIO INVISIBLE */
+.texto-captcha{color:#000;opacity:.55;font-size:16px;line-height:1.2}
+.texto-captcha small{color:#000;opacity:.5;font-size:11px}
+.der{text-align:center;width:70px;border-left:1px solid #eee;padding-left:8px;flex-shrink:0;opacity:.6}
+.der img{width:32px}
+.der .r{font-size:11px;color:#000;opacity:.6}
+.der .p{font-size:8px;color:#000;opacity:.45}
+.check{color:#000;opacity:.7;font-size:22px;font-weight:900}
+/* CIRCULO CON NUMERO ADENTRO */
+.contador{width:34px;height:34px;border:3px solid #e0e0e0;border-top:3px solid #000;border-radius:50%;animation:spin .8s linear infinite;display:flex;align-items:center;justify-content:center;position:relative}
+.contador span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:700;color:#000;opacity:.6;animation:spinRev .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-.mensaje{margin-top:14px;font-size:14px;min-height:20px;color:#ff5555}
-.mensaje.ok{color:#00ff88}
-.tiempo{margin-top:10px;font-size:15px;color:#fff;font-weight:700}
-.barra{width:100%;height:6px;background:#222;margin-top:12px;display:none;overflow:hidden}
-.barra i{display:block;height:100%;background:#ff0000;width:0%;transition:width 1s linear}
+@keyframes spinRev{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.mensaje{margin-top:12px;font-size:12px;min-height:16px;color:#000;opacity:.5}
 </style>
 </head>
 <body>
-
 <div id="intro"><div class="intro-text"><span>SENSI</span><br><div class="blanco">TX VIP</div></div></div>
-
 <div id="main">
-  <h1>SENSI <b>TX VIP</b></h1>
-  <p>Para continuar tienes que ir a mi TikTok<br>y quedarte <b style="color:#fff">10 segundos</b> en mi perfil.</p>
-
-  <!-- SOLO ESTE BOTON -->
-  <button class="btn-tiktok" id="btnTikTok">
-    <span class="texto">Ir a TikTok<br><small>@sensi.h4x.pe →</small></span>
-    <!-- CUADRITO AZUL -->
-    <span class="cuadrito"><span class="caja" id="cajaCheck"></span></span>
-  </button>
-
+  <div class="top"><b>SENSI TX VIP</b> • Verificación</div>
+  <div class="captcha" id="captchaBox">
+    <div class="izq">
+      <div class="caja" id="cajaCheck"></div>
+      <div class="texto-captcha">No soy un robot<br><small>@sensi.h4x.pe</small></div>
+    </div>
+    <div class="der">
+      <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
+      <div class="r">reCAPTCHA</div><div class="p">Privacidad - Condiciones</div>
+    </div>
+  </div>
   <div class="mensaje" id="mensaje"></div>
-  <div class="barra" id="barra"><i id="fill"></i></div>
-  <div class="tiempo" id="tiempo"></div>
 </div>
-
 <script>
-for(let i=0;i<30;i++){
-  let p=document.createElement('div'); p.className='particula';
-  p.style.background=i%2==0?'#ff0000':'#fff'; p.style.left='50%'; p.style.top='50%';
-  p.style.setProperty('--x',(Math.random()*400-200)+'px');
-  p.style.setProperty('--y',(Math.random()*400-200)+'px');
-  document.getElementById('intro').appendChild(p);
-}
-setTimeout(()=>{ document.getElementById('main').style.display='block'; }, 3400);
-
+for(let i=0;i<30;i++){let p=document.createElement('div');p.className='particula';p.style.background=i%2==0?'#ff0000':'#fff';p.style.left='50%';p.style.top='50%';p.style.setProperty('--x',(Math.random()*400-200)+'px');p.style.setProperty('--y',(Math.random()*400-200)+'px');document.getElementById('intro').appendChild(p);}
+setTimeout(()=>{document.getElementById('main').style.display='block';},3400);
 let cargando=false;
-
-document.getElementById('btnTikTok').addEventListener('click', ()=>{
+document.getElementById('captchaBox').addEventListener('click',()=>{
   if(cargando) return;
-  localStorage.setItem('tx_salida', Date.now());
-  document.getElementById('mensaje').textContent="Te mandé a TikTok... quédate 10 segundos ahí";
-  document.getElementById('mensaje').className="mensaje";
+  localStorage.setItem('tx_salida',Date.now());
+  document.getElementById('mensaje').textContent="";
   window.open('https://www.tiktok.com/@sensi.h4x.pe','_blank');
 });
-
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) revisarTiempo(); });
-window.addEventListener('focus', revisarTiempo);
-window.addEventListener('pageshow', revisarTiempo);
-
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) revisarTiempo();});
+window.addEventListener('focus',revisarTiempo);
+window.addEventListener('pageshow',revisarTiempo);
 function revisarTiempo(){
   let salida=localStorage.getItem('tx_salida');
-  if(!salida || cargando) return;
+  if(!salida||cargando) return;
   let demora=(Date.now()-parseInt(salida))/1000;
-  if(demora < 10){
-    document.getElementById('mensaje').textContent="Te devolviste muy rápido, solo estuviste "+Math.floor(demora)+"s. Quédate 10 segundos en mi perfil.";
-    return;
-  }
+  if(demora<10){document.getElementById('mensaje').textContent="Inténtalo de nuevo";return;}
   empezar60();
 }
-
 function empezar60(){
   cargando=true;
-  document.getElementById('mensaje').textContent="Bien, te quedaste ✅ Cargando...";
-  document.getElementById('mensaje').className="mensaje ok";
-  document.getElementById('barra').style.display='block';
-  // ACA SALE EL CIRCULO GIRANDO EN EL CUADRITO
-  document.getElementById('cajaCheck').innerHTML='<div class="spinner"></div>';
-
+  document.getElementById('mensaje').textContent="";
   let s=60;
-  let fill=document.getElementById('fill');
-  document.getElementById('tiempo').textContent="Espera 60s...";
+  // NUMERO ADENTRO DEL CUADRO
+  document.getElementById('cajaCheck').innerHTML='<div class="contador"><span>'+s+'</span></div>';
   const iv=setInterval(()=>{
     s--;
-    fill.style.width=((60-s)/60*100)+'%';
-    document.getElementById('tiempo').textContent="Espera... "+s+"s";
     if(s<=0){
       clearInterval(iv);
-      // ACA SALE EL CHULITO EN EL MISMO CUADRITO, Y YA NO REDIRIGE A NADA
       document.getElementById('cajaCheck').innerHTML='<div class="check">✓</div>';
-      document.getElementById('tiempo').textContent="Verificado ✅";
-      document.getElementById('mensaje').textContent="Listo, ya estás verificado";
+      document.getElementById('mensaje').textContent="Verificación completada";
       localStorage.removeItem('tx_salida');
+    }else{
+      document.getElementById('cajaCheck').innerHTML='<div class="contador"><span>'+s+'</span></div>';
     }
   },1000);
 }
