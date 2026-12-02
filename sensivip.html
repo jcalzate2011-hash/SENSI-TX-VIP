@@ -18,16 +18,15 @@ body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center
 #main{display:none;width:100%;max-width:380px;text-align:center}
 .top{color:#5f6368;font-size:13px;letter-spacing:1px;margin-bottom:18px}
 .top b{color:#fff;opacity:.7}
-.captcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:18px;display:flex;align-items:center;cursor:pointer;user-select:none;touch-action:manipulation;min-height:74px;text-align:left}
+.captcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:18px;display:flex;align-items:center;cursor:pointer;user-select:none;min-height:74px;text-align:left}
 .izq{display:flex;align-items:center;gap:14px}
-.caja{width:40px;height:40px;border:2px solid #c1c1c1;border-radius:2px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0;position:relative;overflow:hidden}
+.caja{width:40px;height:40px;border:2px solid #c1c1c1;border-radius:2px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
 .texto-captcha{color:#000;opacity:.55;font-size:17px;font-weight:700;line-height:1.2}
 .texto-captcha small{color:#000;opacity:.5;font-size:11px;font-weight:400}
 .check{color:#000;opacity:.7;font-size:22px;font-weight:900}
-.contador{width:34px;height:34px;border:3px solid #e0e0e0;border-top:3px solid #000;border-radius:50%;animation:spin .8s linear infinite;display:flex;align-items:center;justify-content:center;position:relative}
-.contador span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:700;color:#000;opacity:.6;animation:spinRev .8s linear infinite}
+.contador{width:34px;height:34px;border:3px solid #e0e0e0;border-top:3px solid #000;border-radius:50%;animation:spin .8s linear infinite;display:flex;align-items:center;justify-content:center}
+.contador span{font-size:11px;font-weight:700;color:#000;opacity:.6}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinRev{to{transform:translate(-50%,-50%) rotate(-360deg)}}
 .mensaje{margin-top:12px;font-size:12px;min-height:16px;color:#000;opacity:.5}
 </style>
 </head>
@@ -46,40 +45,77 @@ body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center
 <script>
 for(let i=0;i<30;i++){let p=document.createElement('div');p.className='particula';p.style.background=i%2==0?'#ff0000':'#fff';p.style.left='50%';p.style.top='50%';p.style.setProperty('--x',(Math.random()*400-200)+'px');p.style.setProperty('--y',(Math.random()*400-200)+'px');document.getElementById('intro').appendChild(p);}
 setTimeout(()=>{document.getElementById('main').style.display='block';},3400);
-let cargando=false;
+
+let yaTermino=false;
+let intervalo=null;
+
 document.getElementById('captchaBox').addEventListener('click',()=>{
-  if(cargando) return;
-  localStorage.setItem('tx_salida',Date.now());
-  document.getElementById('mensaje').textContent="";
+  if(localStorage.getItem('tx_fin')) return;
+  if(localStorage.getItem('tx_salida')) return;
+  localStorage.setItem('tx_salida', Date.now());
   window.open('https://www.tiktok.com/@sensi.h4x.pe','_blank');
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden) revisarTiempo();});
-window.addEventListener('focus',revisarTiempo);
-window.addEventListener('pageshow',revisarTiempo);
-function revisarTiempo(){
-  let salida=localStorage.getItem('tx_salida');
-  if(!salida||cargando) return;
-  let demora=(Date.now()-parseInt(salida))/1000;
-  if(demora<10){document.getElementById('mensaje').textContent="Inténtalo de nuevo";return;}
-  empezar60();
+
+function revisar(){
+  if(yaTermino) return;
+  let fin = localStorage.getItem('tx_fin');
+  if(fin){
+    empezarContador(parseInt(fin));
+    return;
+  }
+  let salida = localStorage.getItem('tx_salida');
+  if(!salida) return;
+  let demora = (Date.now() - parseInt(salida)) / 1000;
+  if(demora < 10){
+    document.getElementById('mensaje').textContent = "Inténtalo de nuevo";
+    localStorage.removeItem('tx_salida');
+    return;
+  }
+  let nuevoFin = Date.now() + 60000;
+  localStorage.setItem('tx_fin', nuevoFin);
+  empezarContador(nuevoFin);
 }
-function empezar60(){
-  cargando=true;
-  document.getElementById('mensaje').textContent="";
-  let s=60;
-  document.getElementById('cajaCheck').innerHTML='<div class="contador"><span>'+s+'</span></div>';
-  const iv=setInterval(()=>{
-    s--;
-    if(s<=0){
-      clearInterval(iv);
-      document.getElementById('cajaCheck').innerHTML='<div class="check">✓</div>';
-      document.getElementById('mensaje').textContent="Verificación completada";
-      localStorage.removeItem('tx_salida');
-    }else{
-      document.getElementById('cajaCheck').innerHTML='<div class="contador"><span>'+s+'</span></div>';
+
+function empezarContador(fin){
+  if(intervalo) return;
+  // Creamos el circulo UNA SOLA VEZ, ya no lo borramos cada segundo
+  let caja = document.getElementById('cajaCheck');
+  if(!caja.querySelector('.contador')){
+    caja.innerHTML = '<div class="contador"><span>60</span></div>';
+  }
+  let span = caja.querySelector('span');
+  intervalo = setInterval(()=>{
+    let queda = Math.ceil((fin - Date.now())/1000);
+    if(queda <= 0){
+      clearInterval(intervalo);
+      intervalo = null;
+      terminar();
+    } else {
+      // Solo cambiamos el numero, no el circulo
+      if(span) span.textContent = queda;
     }
-  },1000);
+  }, 500);
 }
+
+function terminar(){
+  if(yaTermino) return;
+  yaTermino = true;
+  document.getElementById('cajaCheck').innerHTML = '<div class="check">✓</div>';
+  document.getElementById('mensaje').textContent = "Verificación completada";
+  localStorage.removeItem('tx_salida');
+  localStorage.removeItem('tx_fin');
+  // REDIRECCION CON LINK COMPLETO PARA QUE SI FUNCIONE
+  setTimeout(()=>{
+    window.location.href = 'https://jcalzate2011-hash.github.io/SENSI-TX-VIP/txvip.html';
+  }, 1500);
+}
+
+// Al volver de TikTok
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) revisar(); });
+window.addEventListener('focus', revisar);
+window.addEventListener('pageshow', revisar);
+// Si se recargó a la mitad, seguir donde iba
+window.addEventListener('load', revisar);
 </script>
 </body>
 </html>
