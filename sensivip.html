@@ -18,18 +18,12 @@ body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center
 #main{display:none;width:100%;max-width:380px;text-align:center}
 .top{color:#5f6368;font-size:13px;letter-spacing:1px;margin-bottom:18px}
 .top b{color:#fff;opacity:.7}
-.captcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;touch-action:manipulation;min-height:74px;text-align:left}
+.captcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:18px;display:flex;align-items:center;cursor:pointer;user-select:none;touch-action:manipulation;min-height:74px;text-align:left}
 .izq{display:flex;align-items:center;gap:14px}
 .caja{width:40px;height:40px;border:2px solid #c1c1c1;border-radius:2px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0;position:relative;overflow:hidden}
-/* TEXTO NEGRO PERO MEDIO INVISIBLE */
-.texto-captcha{color:#000;opacity:.55;font-size:16px;line-height:1.2}
-.texto-captcha small{color:#000;opacity:.5;font-size:11px}
-.der{text-align:center;width:70px;border-left:1px solid #eee;padding-left:8px;flex-shrink:0;opacity:.6}
-.der img{width:32px}
-.der .r{font-size:11px;color:#000;opacity:.6}
-.der .p{font-size:8px;color:#000;opacity:.45}
+.texto-captcha{color:#000;opacity:.55;font-size:17px;font-weight:700;line-height:1.2}
+.texto-captcha small{color:#000;opacity:.5;font-size:11px;font-weight:400}
 .check{color:#000;opacity:.7;font-size:22px;font-weight:900}
-/* CIRCULO CON NUMERO ADENTRO */
 .contador{width:34px;height:34px;border:3px solid #e0e0e0;border-top:3px solid #000;border-radius:50%;animation:spin .8s linear infinite;display:flex;align-items:center;justify-content:center;position:relative}
 .contador span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:700;color:#000;opacity:.6;animation:spinRev .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -44,11 +38,7 @@ body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center
   <div class="captcha" id="captchaBox">
     <div class="izq">
       <div class="caja" id="cajaCheck"></div>
-      <div class="texto-captcha">No soy un robot<br><small>@sensi.h4x.pe</small></div>
-    </div>
-    <div class="der">
-      <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png">
-      <div class="r">reCAPTCHA</div><div class="p">Privacidad - Condiciones</div>
+      <div class="texto-captcha">Ir a Tik Tok<br><small>@sensi.h4x.pe</small></div>
     </div>
   </div>
   <div class="mensaje" id="mensaje"></div>
@@ -77,7 +67,6 @@ function empezar60(){
   cargando=true;
   document.getElementById('mensaje').textContent="";
   let s=60;
-  // NUMERO ADENTRO DEL CUADRO
   document.getElementById('cajaCheck').innerHTML='<div class="contador"><span>'+s+'</span></div>';
   const iv=setInterval(()=>{
     s--;
