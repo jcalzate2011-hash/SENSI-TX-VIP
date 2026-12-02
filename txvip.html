@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENSI TX - Verificación</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f12;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:#1a1a20;border:1px solid #333;border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center}
+  .card h1{font-size:22px;margin-bottom:6px}
+  .card p{color:#aaa;font-size:14px;margin-bottom:20px}
+  .captcha-box{background:#22222b;border:1px solid #333;border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;user-select:none}
+  .captcha-box.disabled{opacity:.6;pointer-events:none}
+  .check{width:28px;height:28px;min-width:28px;border:2px solid #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;background:#111}
+  .check.done{background:#00c853;border-color:#00c853}
+  .check.loading{border-color:#00aaff}
+  .spinner{width:20px;height:20px;border:3px solid #333;border-top:3px solid #00aaff;border-radius:50%;animation:spin 0.7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .captcha-text{font-size:15px}
+  .captcha-text small{display:block;color:#888;font-size:11px;margin-top:2px}
+  .status{margin-top:16px;font-size:13px;color:#00aaff;min-height:20px}
+  .btn{margin-top:16px;width:100%;padding:14px;border:none;border-radius:12px;background:#00aaff;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;display:none}
+  .btn:hover{background:#0095e0}
+  #web{display:none;width:100%;max-width:600px;text-align:center}
+  #web h1{font-size:32px;margin-bottom:10px}
+  #web p{color:#aaa}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE VERIFICACION -->
+<div class="card" id="verifyCard">
+  <h1>SENSI TX</h1>
+  <p>Verifica que no eres un robot para continuar</p>
+
+  <div class="captcha-box" id="captchaBox" onclick="empezarVerificacion()">
+    <div class="check" id="checkBox"></div>
+    <div class="captcha-text">No soy un robot<small>Verificación de seguridad</small></div>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <button class="btn" id="continueBtn" onclick="entrarWeb()">Continuar</button>
+</div>
+
+<!-- TU WEB (SE MUESTRA DESPUES) -->
+<div id="web">
+  <h1>Bienvenido a SENSI TX 🔥</h1>
+  <p>Aquí va tu contenido, links, descargas, etc.</p>
+  <br>
+  <a href="#" style="color:#00aaff">Ejemplo: Descargar Script</a>
+</div>
+
+<script>
+  let verificando = false;
+  let verificado = false;
+
+  function empezarVerificacion(){
+    if(verificando || verificado) return;
+    verificando = true;
+
+    const box = document.getElementById('captchaBox');
+    const check = document.getElementById('checkBox');
+    const status = document.getElementById('status');
+
+    box.classList.add('disabled');
+    check.classList.add('loading');
+    check.innerHTML = '<div class="spinner"></div>';
+    status.textContent = 'Verificando... por favor espera 7 segundos';
+
+    let segundos = 7;
+    const intervalo = setInterval(()=>{
+      segundos--;
+      if(segundos > 0){
+        status.textContent = 'Verificando... ' + segundos + 's';
+      } else {
+        clearInterval(intervalo);
+        verificando = false;
+        verificado = true;
+        check.classList.remove('loading');
+        check.classList.add('done');
+        check.innerHTML = '✓';
+        status.textContent = 'Verificación completada';
+        status.style.color = '#00c853';
+        document.getElementById('continueBtn').style.display = 'block';
+      }
+    }, 1000);
+  }
+
+  function entrarWeb(){
+    if(!verificado) return;
+    document.getElementById('verifyCard').classList.add('hidden');
+    document.getElementById('web').style.display = 'block';
+  }
+</script>
+
+</body>
+  </html>
