@@ -21,9 +21,6 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
 .right .r{font-size:11px;color:#555}
 .right .p{font-size:8px;color:#999}
 .status{text-align:center;margin-top:14px;font-size:13px;color:#1a73e8;min-height:18px}
-.bar{width:100%;height:4px;background:#eee;border-radius:99px;margin:10px auto 0;overflow:hidden;display:none}
-.bar i{display:block;height:100%;background:#1a73e8;width:0%;transition:width 1s linear}
-.btn{width:100%;margin:14px auto 0;padding:13px;border:none;border-radius:4px;background:#1a73e8;color:#fff;font-size:15px;font-weight:600;cursor:pointer;display:none}
 #web{display:none;width:100%;max-width:500px;padding-bottom:40px}
 .header{text-align:center;padding:20px 10px 10px}
 .header h1{font-size:28px;line-height:1.1}
@@ -36,7 +33,6 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
 .card p{font-size:15px;line-height:1.6;color:#444}
 .footer{text-align:center;color:#999;font-size:12px;margin-top:30px}
 .reserve-btn{width:100%;margin-top:22px;padding:16px;border:none;border-radius:14px;background:#87CEEB;color:#003a5a;font-size:17px;font-weight:800;cursor:pointer}
-.executor-btn{width:100%;margin-top:12px;padding:16px;border:none;border-radius:14px;background:#1a73e8;color:#fff;font-size:17px;font-weight:800;cursor:pointer;display:block;text-align:center;text-decoration:none}
 .copiado{width:100%;text-align:center;font-size:13px;color:#0f9d58;margin-top:8px;min-height:18px}
 </style>
 </head>
@@ -51,9 +47,7 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
       <div class="r">reCAPTCHA</div><div class="p">Privacidad - Condiciones</div>
     </div>
   </div>
-  <div class="bar" id="bar"><i id="fill"></i></div>
   <div class="status" id="status">Confirma que no eres un robot</div>
-  <button class="btn" id="continueBtn">Continuar →</button>
 </div>
 
 <div id="web">
@@ -74,9 +68,8 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
     <div class="text"><span class="tag">CAPÍTULO 3 • TU BASE</span><h2>Construye para no morir</h2><p>Tu base es todo. Con madera haces paredes, camas, fogata, huerta y cofres. Mientras más días pases, más fuerte tiene que ser tu base.</p></div>
   </div>
 
-  <button class="reserve-btn" id="reserveBtn">📋 Reserve script</button>
+  <button class="reserve-btn" id="reserveBtn">📋 Copiar @sensi.h4x.pe</button>
   <div class="copiado" id="copiadoMsg"></div>
-  <a class="executor-btn" href="https://www.roblox.com/" target="_blank">▶️ Executor</a>
 
   <div class="card">
     <img src="https://i.ytimg.com/vi/mdu5Jypc9W8/hqdefault.jpg">
@@ -89,17 +82,29 @@ body{background:#f9f9f9;min-height:100vh;display:flex;flex-direction:column;alig
 <script>
 let verificando=false, verificado=false;
 function empezar(e){ if(e) e.preventDefault(); if(verificando||verificado) return; verificando=true;
-  const box=document.getElementById('checkBox'); const status=document.getElementById('status'); const bar=document.getElementById('bar'); const fill=document.getElementById('fill');
-  box.innerHTML='<div class="spinner"></div>'; bar.style.display='block'; status.textContent='Verificando...';
-  let s=7; const iv=setInterval(()=>{ s--; fill.style.width=((7-s)/7*100)+'%'; if(s>0) status.textContent='Verificando... '+s+'s'; else{ clearInterval(iv); verificando=false; verificado=true; box.innerHTML='<div class="check">✓</div>'; status.textContent='Verificación completada'; status.style.color='#0f9d58'; document.getElementById('continueBtn').style.display='block'; } },1000);
+  const box=document.getElementById('checkBox'); const status=document.getElementById('status');
+  box.innerHTML='<div class="spinner"></div>'; status.textContent='Verificando...';
+  let s=7;
+  const iv=setInterval(()=>{
+    s--;
+    if(s<=0){
+      clearInterval(iv);
+      verificando=false; verificado=true;
+      box.innerHTML='<div class="check">✓</div>';
+      status.textContent='Verificación completada';
+      status.style.color='#0f9d58';
+      setTimeout(()=>{
+        document.getElementById('verifyWrap').style.display='none';
+        document.getElementById('web').style.display='block';
+        window.scrollTo(0,0);
+      }, 400);
+    }
+  },1000);
 }
-function entrar(){ if(!verificado) return; document.getElementById('verifyWrap').style.display='none'; document.getElementById('web').style.display='block'; window.scrollTo(0,0); }
 document.getElementById('captchaBox').addEventListener('click', empezar);
 document.getElementById('captchaBox').addEventListener('touchstart', empezar, {passive:false});
-document.getElementById('continueBtn').addEventListener('click', entrar);
 
-// 👇 AQUÍ CAMBIAS LO QUE COPIA EL BOTÓN - pon tu Discord, tu @, tu link de grupo, lo que quieras que no sea exploit
-const TEXTO_A_COPIAR = "TX - 99 Noches en el Bosque";
+const TEXTO_A_COPIAR = "@sensi.h4x.pe";
 document.getElementById('reserveBtn').addEventListener('click', async ()=>{
   try{ await navigator.clipboard.writeText(TEXTO_A_COPIAR); }
   catch(err){ const ta=document.createElement('textarea'); ta.value=TEXTO_A_COPIAR; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
@@ -108,4 +113,4 @@ document.getElementById('reserveBtn').addEventListener('click', async ()=>{
 });
 </script>
 </body>
-  </html>
+</html>
