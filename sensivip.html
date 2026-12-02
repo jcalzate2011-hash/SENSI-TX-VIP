@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENSI TX VIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:10;animation:introOut .5s ease 3.2s forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.intro-text{font-size:48px;font-weight:900;letter-spacing:2px;text-align:center;line-height:1;filter:blur(20px);opacity:0;animation:claridad 2.8s ease forwards}
+.intro-text span{color:#ff0000;text-shadow:0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000}
+.intro-text .blanco{color:#fff;text-shadow:0 0 20px #fff, 0 0 40px #fff}
+@keyframes claridad{
+  0%{filter:blur(20px);opacity:0;transform:scale(1.4)}
+  30%{filter:blur(12px);opacity:.5}
+  60%{filter:blur(4px);opacity:1;transform:scale(1)}
+  100%{filter:blur(0);opacity:1;transform:scale(1)}
+}
+/* particulas rojas y blancas que se dispersan */
+.particula{position:absolute;width:8px;height:8px;border-radius:50%;animation: dispersar 3s ease forwards}
+@keyframes dispersar{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}}
+
+/* ===== CONTENIDO ===== */
+#main{display:none;width:100%;max-width:400px;text-align:center;animation:aparecer .5s ease}
+@keyframes aparecer{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:32px;line-height:1.1}
+h1 b{color:#ff0000}
+p{color:#aaa;font-size:14px;margin:10px 0 20px;line-height:1.5}
+.tiktok-btn{width:100%;padding:18px;background:#ff0000;color:#fff;font-size:18px;font-weight:900;border:none;border-radius:0;cursor:pointer}
+.tiktok-btn:active{background:#cc0000}
+.cuadrado{width:100%;padding:18px;background:#fff;color:#000;font-size:18px;font-weight:900;border:none;border-radius:0;cursor:pointer;margin-top:14px;display:none}
+.mensaje{margin-top:14px;font-size:14px;min-height:20px;color:#ff5555}
+.mensaje.ok{color:#00ff88}
+.barra{width:100%;height:12px;background:#222;margin-top:16px;display:none;overflow:hidden}
+.barra i{display:block;height:100%;background:#ff0000;width:0%;transition:width 1s linear}
+.tiempo{margin-top:10px;font-size:14px;color:#fff}
+.check{font-size:60px;color:#00ff88;margin-top:16px;display:none}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-text"><span>SENSI</span><br><div class="blanco">TX VIP</div></div>
+</div>
+
+<!-- CONTENIDO -->
+<div id="main">
+  <h1>SENSI <b>TX VIP</b></h1>
+  <p>Para continuar tienes que ir a mi TikTok<br>y quedarte <b style="color:#fff">10 segundos</b> en mi perfil.</p>
+
+  <button class="tiktok-btn" id="btnTikTok">Ir a TikTok @sensi.h4x.pe →</button>
+
+  <div class="mensaje" id="mensaje"></div>
+
+  <div class="barra" id="barra"><i id="fill"></i></div>
+  <div class="tiempo" id="tiempo"></div>
+  <div class="check" id="check">✓</div>
+
+  <button class="cuadrado" id="btnFinal">CONTINUAR →</button>
+</div>
+
+<script>
+// Particulas rojas y blancas
+for(let i=0;i<30;i++){
+  let p=document.createElement('div');
+  p.className='particula';
+  p.style.background = i%2==0 ? '#ff0000' : '#fff';
+  p.style.left='50%'; p.style.top='50%';
+  p.style.setProperty('--x', (Math.random()*400-200)+'px');
+  p.style.setProperty('--y', (Math.random()*400-200)+'px');
+  document.getElementById('intro').appendChild(p);
+}
+// Mostrar main despues de intro
+setTimeout(()=>{ document.getElementById('main').style.display='block'; }, 3400);
+
+// Si ya habia empezado la carga antes, seguir
+let cargando=false;
+
+document.getElementById('btnTikTok').addEventListener('click', ()=>{
+  // Guardamos hora de salida
+  localStorage.setItem('tx_salida', Date.now());
+  document.getElementById('mensaje').textContent = "Te mandé a TikTok... quédate 10 segundos ahí";
+  document.getElementById('mensaje').className = "mensaje";
+  // Abrimos tu TikTok
+  window.open('https://www.tiktok.com/@sensi.h4x.pe', '_blank');
+});
+
+// Cuando vuelve a la página, revisamos cuánto se demoró
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) return;
+  revisarTiempo();
+});
+window.addEventListener('focus', revisarTiempo);
+window.addEventListener('pageshow', revisarTiempo);
+
+function revisarTiempo(){
+  let salida = localStorage.getItem('tx_salida');
+  if(!salida) return;
+  let demora = (Date.now() - parseInt(salida)) / 1000;
+  if(cargando) return;
+
+  if(demora < 10){
+    document.getElementById('mensaje').textContent = "Te devolviste muy rápido, solo estuviste " + Math.floor(demora) + "s. Quédate 10 segundos en mi perfil.";
+    document.getElementById('mensaje').className = "mensaje";
+    return;
+  }
+  // Si se quedó 10s o más, empieza la carga de 60s
+  empezarCarga60();
+}
+
+function empezarCarga60(){
+  cargando=true;
+  document.getElementById('mensaje').textContent = "Bien, te quedaste en mi perfil ✅ Cargando...";
+  document.getElementById('mensaje').className = "mensaje ok";
+  document.getElementById('barra').style.display='block';
+  document.getElementById('btnTikTok').style.display='none';
+  let s=60;
+  let fill=document.getElementById('fill');
+  document.getElementById('tiempo').textContent = "Espera 60s...";
+  const iv=setInterval(()=>{
+    s--;
+    fill.style.width = ((60-s)/60*100)+'%';
+    document.getElementById('tiempo').textContent = "Espera... "+s+"s";
+    if(s<=0){
+      clearInterval(iv);
+      document.getElementById('tiempo').textContent = "Listo ✅";
+      document.getElementById('check').style.display='block';
+      document.getElementById('btnFinal').style.display='block';
+      localStorage.removeItem('tx_salida');
+    }
+  },1000);
+}
+
+document.getElementById('btnFinal').addEventListener('click', ()=>{
+  // AQUÍ pones a donde quieres que vaya al final
+  window.location.href = 'https://www.tiktok.com/@sensi.h4x.pe';
+});
+</script>
+</body>
+</html>
