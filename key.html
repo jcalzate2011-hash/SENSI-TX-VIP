@@ -10,24 +10,14 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Rajdhani', 'Segoe UI', Roboto, sans-serif;-webkit-tap-highlight-color:transparent}
 body{
     background: #000;
-    background-image: 
-        linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
-        url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1920&auto=format&fit=crop'); /* Imagen Matrix/Código */
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:20px;
-    color: #e2e8f0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover; background-position: center; background-attachment: fixed;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:20px; color: #e2e8f0;
 }
-/* Ocultar secciones hasta que se verifiquen */
 #verifyWrap, #mainContent, #keyPage { display: none; width: 100%; max-width: 500px; }
 #verifyWrap { display: block; max-width: 380px; margin-top: 80px; }
 
-/* ESTILOS VERIFICACIÓN */
+/* VERIFICACIÓN */
 .top{text-align:center;color:#64748b;font-size:14px;letter-spacing:2px;margin-bottom:20px; text-transform: uppercase;}
 .top b{color:#00e5ff}
 .recaptcha{background:#fff;border:1px solid #d3d3d3;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.5);padding:18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;touch-action:manipulation;min-height:74px}
@@ -42,7 +32,7 @@ body{
 .right .p{font-size:8px;color:#999}
 .status{text-align:center;margin-top:14px;font-size:14px;color:#00e5ff;min-height:18px; letter-spacing: 1px;}
 
-/* ESTILOS CONTENIDO PRINCIPAL */
+/* CONTENIDO */
 .header{text-align:center;padding:20px 10px 10px}
 .header h1{font-size:36px;line-height:1.1; text-shadow: 0 0 10px rgba(0, 255, 100, 0.4); text-transform: uppercase; letter-spacing: 2px; color: #fff;}
 .header p{color:#94a3b8;font-size:16px;margin-top:8px; letter-spacing: 1px;}
@@ -54,60 +44,12 @@ body{
 .card p{font-size:14px;line-height:1.6;color:#cbd5e1}
 .footer{text-align:center;color:#475569;font-size:12px;margin-top:40px; letter-spacing: 2px; text-transform: uppercase;}
 
-/* ESTILOS BOTONES */
-.action-btn {
-    width: 100%;
-    margin-top: 18px;
-    padding: 18px 20px;
-    border: 1px solid #334155;
-    background: rgba(10, 15, 25, 0.85);
-    color: #cbd5e1;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    position: relative;
-    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-    border-left: 3px solid #00e5ff;
-}
-.action-btn:active, .action-btn:hover {
-    background: rgba(20, 30, 45, 0.95);
-    border-color: #00e5ff;
-    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.2), 0 0 10px rgba(0, 229, 255, 0.2);
-    color: #fff;
-}
-
-/* ESTILOS PÁGINA DE KEY */
-.key-container {
-    text-align: center;
-    background: rgba(10, 15, 25, 0.9);
-    padding: 30px 20px;
-    border-radius: 8px;
-    border: 1px solid #1e293b;
-    margin-top: 50px;
-}
+/* BOTONES Y KEY */
+.action-btn { width: 100%; margin-top: 18px; padding: 18px 20px; border: 1px solid #334155; background: rgba(10, 15, 25, 0.85); color: #cbd5e1; font-size: 17px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.2s ease; position: relative; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); border-left: 3px solid #00e5ff; }
+.action-btn:active, .action-btn:hover { background: rgba(20, 30, 45, 0.95); border-color: #00e5ff; box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.2), 0 0 10px rgba(0, 229, 255, 0.2); color: #fff; }
+.key-container { text-align: center; background: rgba(10, 15, 25, 0.9); padding: 30px 20px; border-radius: 8px; border: 1px solid #1e293b; margin-top: 50px; }
 .key-title { color: #00e5ff; font-size: 24px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
-.key-box { 
-    background: #000; 
-    border: 2px dashed #00e5ff; 
-    padding: 20px; 
-    margin: 20px 0; 
-    font-family: monospace; 
-    font-size: 20px; 
-    color: #fff; 
-    word-break: break-all;
-    border-radius: 6px;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+.key-box { background: #000; border: 2px dashed #00e5ff; padding: 20px; margin: 20px 0; font-family: monospace; font-size: 20px; color: #fff; word-break: break-all; border-radius: 6px; min-height: 70px; display: flex; align-items: center; justify-content: center; }
 .loading-text { color: #94a3b8; font-size: 16px; letter-spacing: 1px; }
 .btn-copy { background: #00e5ff; color: #000; border: none; padding: 15px; width: 100%; border-radius: 4px; font-weight: bold; font-size: 16px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);}
 .btn-copy:active { background: #00b3cc; }
@@ -128,68 +70,54 @@ body{
   <div class="status" id="status">CONFIRMA QUE NO ERES UN ROBOT</div>
 </div>
 
-<!-- PÁGINA 2: CONTENIDO INFORMATIVO (10 TARJETAS) -->
+<!-- PÁGINA 2: CONTENIDO -->
 <div id="mainContent">
   <div class="header"><h1>💻 TX Info Hub</h1><p>Información sobre Delta, Roblox y Temu</p></div>
 
-  <!-- 1. Delta -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Delta Executor</h2><p>Es un ejecutor de scripts para Android. Permite inyectar código Lua en Roblox para añadir funciones extra en tus juegos favoritos.</p></div>
   </div>
-  <!-- 2. Delta -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>¿Cómo funciona Delta?</h2><p>Utiliza técnicas de inyección para leer el código del juego. Tiene una interfaz sencilla para pegar scripts y ejecutarlos con un solo toque.</p></div>
   </div>
-  <!-- 3. Delta -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Riesgos de Delta</h2><p>Aunque es popular, usar ejecutores puede llevar a la suspensión de tu cuenta de Roblox. Úsalo bajo tu propio riesgo y en cuentas secundarias.</p></div>
   </div>
-
-  <!-- 4. Roblox -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Roblox</h2><p>Una plataforma de creación de juegos donde los usuarios pueden diseñar, jugar y compartir millones de experiencias 3D creadas por otros.</p></div>
   </div>
-  <!-- 5. Roblox -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Robux</h2><p>Es la moneda virtual de Roblox. Se usa para comprar ropa, accesorios, gamepasses y otras mejoras dentro de los juegos de la plataforma.</p></div>
   </div>
-  <!-- 6. Roblox -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Roblox Studio</h2><p>Es la herramienta oficial para crear juegos en Roblox. Permite programar en Lua y diseñar escenarios 3D con bloques y texturas.</p></div>
   </div>
-
-  <!-- 7. Temu -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Temu</h2><p>Es una plataforma de comercio electrónico que conecta a los consumidores con fabricantes, ofreciendo productos a precios muy bajos.</p></div>
   </div>
-  <!-- 8. Temu -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Envíos de Temu</h2><p>Los productos de Temu suelen enviarse directamente desde China. Los tiempos de entrega pueden variar desde una semana hasta un mes.</p></div>
   </div>
-  <!-- 9. Temu -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Calidad en Temu</h2><p>La calidad de los productos varía mucho. Algunos artículos son excelentes por su precio, mientras que otros pueden ser de baja calidad.</p></div>
   </div>
-  <!-- 10. Temu -->
   <div class="card">
     <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?q=80&w=1000&auto=format&fit=crop">
     <div class="text"><h2>Temu y los Datos</h2><p>Como cualquier tienda online, recopila datos de uso. Se recomienda revisar sus políticas de privacidad y no compartir información sensible.</p></div>
   </div>
 
-  <!-- BOTÓN PARA GENERAR KEY -->
   <button class="action-btn" id="btnGenerarKey" style="display:none; margin-top: 30px; margin-bottom: 30px; border-left-color: #00e5ff;">
      🔑 GENERAR KEY
   </button>
-  
   <div class="footer" style="margin-top:20px;">TX • SYSTEM INTERFACE</div>
 </div>
 
@@ -206,9 +134,12 @@ body{
 </div>
 
 <script>
-// ==========================================
-// 1. LÓGICA DE VERIFICACIÓN
-// ==========================================
+// =====================================================================
+// 🔥 CONEXIÓN A TU FIREBASE (No lo toques, ya está configurado)
+// =====================================================================
+const FIREBASE_URL = "https://sistem-keys-3bea3-default-rtdb.firebaseio.com/keys.json";
+
+// 1. VERIFICACIÓN
 let verificando=false, verificado=false;
 function empezar(e){ if(e) e.preventDefault(); if(verificando||verificado) return; verificando=true;
   const box=document.getElementById('checkBox'); const status=document.getElementById('status');
@@ -217,21 +148,13 @@ function empezar(e){ if(e) e.preventDefault(); if(verificando||verificado) retur
   const iv=setInterval(()=>{
     s--;
     if(s<=0){
-      clearInterval(iv);
-      verificando=false; verificado=true;
-      box.innerHTML='<div class="check">✓</div>';
-      status.textContent='VERIFICACIÓN COMPLETADA';
-      status.style.color='#00e5ff';
+      clearInterval(iv); verificando=false; verificado=true;
+      box.innerHTML='<div class="check">✓</div>'; status.textContent='VERIFICACIÓN COMPLETADA'; status.style.color='#00e5ff';
       setTimeout(()=>{
         document.getElementById('verifyWrap').style.display='none';
         document.getElementById('mainContent').style.display='block';
         window.scrollTo(0,0);
-        
-        // Iniciar el temporizador de 10 segundos para mostrar el botón de KEY
-        setTimeout(() => {
-            document.getElementById('btnGenerarKey').style.display = 'flex';
-        }, 10000); 
-        
+        setTimeout(() => { document.getElementById('btnGenerarKey').style.display = 'flex'; }, 10000); 
       }, 400);
     }
   },1000);
@@ -239,9 +162,7 @@ function empezar(e){ if(e) e.preventDefault(); if(verificando||verificado) retur
 document.getElementById('captchaBox').addEventListener('click', empezar);
 document.getElementById('captchaBox').addEventListener('touchstart', empezar, {passive:false});
 
-// ==========================================
-// 2. LÓGICA DE GENERACIÓN DE KEY
-// ==========================================
+// 2. GENERAR KEY Y GUARDAR EN FIREBASE
 let currentKey = "";
 
 document.getElementById('btnGenerarKey').addEventListener('click', () => {
@@ -262,18 +183,38 @@ document.getElementById('btnGenerarKey').addEventListener('click', () => {
         if(timeLeft <= 0) {
             clearInterval(timer);
             
+            // CREAR KEY
             const randomNum = Math.floor(10000 + Math.random() * 90000);
             currentKey = `Sensi-Tx-${randomNum}`;
             
+            // FECHA DE EXPIRACIÓN (24 HORAS)
             const now = new Date().getTime();
             const expiration = now + (24 * 60 * 60 * 1000); 
-            localStorage.setItem("SensiKey_Value", currentKey);
-            localStorage.setItem("SensiKey_Expires", expiration);
-            localStorage.setItem("SensiKey_Used", "false");
             
-            loadingText.textContent = "";
-            keyDisplay.innerHTML = `<span style="color:#00e5ff; font-size:22px;">${currentKey}</span>`;
-            btnCopy.style.display = 'block';
+            // DATOS A GUARDAR
+            const keyData = {
+                key: currentKey,
+                expira: expiration,
+                usada: false
+            };
+            
+            // ENVIAR A FIREBASE
+            fetch(FIREBASE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(keyData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingText.textContent = "";
+                keyDisplay.innerHTML = `<span style="color:#00e5ff; font-size:22px;">${currentKey}</span>`;
+                btnCopy.style.display = 'block';
+                console.log("Key guardada en Firebase con éxito.");
+            })
+            .catch(error => {
+                console.error("Error Firebase:", error);
+                loadingText.textContent = "Error al conectar con Firebase.";
+            });
             
         } else {
             loadingText.textContent = `Generando en ${timeLeft} segundos...`;
@@ -281,9 +222,7 @@ document.getElementById('btnGenerarKey').addEventListener('click', () => {
     }, 1000);
 });
 
-// ==========================================
-// 3. LÓGICA DEL BOTÓN COPIAR
-// ==========================================
+// 3. COPIAR
 document.getElementById('btnCopy').addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText(currentKey);
@@ -295,4 +234,4 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
 });
 </script>
 </body>
-</html>
+    </html>
