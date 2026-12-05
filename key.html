@@ -9,10 +9,10 @@
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Rajdhani', 'Segoe UI', Roboto, sans-serif;-webkit-tap-highlight-color:transparent}
 body{
-    background: #070b14;
+    background: #000;
     background-image: 
-        linear-gradient(rgba(7, 11, 20, 0.9), rgba(7, 11, 20, 0.95)),
-        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop');
+        linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+        url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1920&auto=format&fit=crop'); /* Imagen Matrix/Código */
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -44,9 +44,9 @@ body{
 
 /* ESTILOS CONTENIDO PRINCIPAL */
 .header{text-align:center;padding:20px 10px 10px}
-.header h1{font-size:36px;line-height:1.1; text-shadow: 0 0 10px rgba(0, 229, 255, 0.4); text-transform: uppercase; letter-spacing: 2px;}
+.header h1{font-size:36px;line-height:1.1; text-shadow: 0 0 10px rgba(0, 255, 100, 0.4); text-transform: uppercase; letter-spacing: 2px; color: #fff;}
 .header p{color:#94a3b8;font-size:16px;margin-top:8px; letter-spacing: 1px;}
-.card{background:rgba(15, 23, 42, 0.8);border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.8);margin-top:22px; border: 1px solid #1e293b; position: relative;}
+.card{background:rgba(10, 15, 25, 0.85);border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.8);margin-top:22px; border: 1px solid #1e293b; position: relative;}
 .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #00e5ff, transparent); opacity: 0.5; }
 .card img{width:100%;height:180px;object-fit:cover;display:block;background:#222; filter: grayscale(20%) contrast(1.1);}
 .card .text{padding:18px}
@@ -60,7 +60,7 @@ body{
     margin-top: 18px;
     padding: 18px 20px;
     border: 1px solid #334155;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(10, 15, 25, 0.85);
     color: #cbd5e1;
     font-size: 17px;
     font-weight: 700;
@@ -77,16 +77,16 @@ body{
     border-left: 3px solid #00e5ff;
 }
 .action-btn:active, .action-btn:hover {
-    background: rgba(30, 41, 59, 0.95);
+    background: rgba(20, 30, 45, 0.95);
     border-color: #00e5ff;
-    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.1), 0 0 10px rgba(0, 229, 255, 0.1);
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.2), 0 0 10px rgba(0, 229, 255, 0.2);
     color: #fff;
 }
 
 /* ESTILOS PÁGINA DE KEY */
 .key-container {
     text-align: center;
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(10, 15, 25, 0.9);
     padding: 30px 20px;
     border-radius: 8px;
     border: 1px solid #1e293b;
@@ -240,7 +240,7 @@ document.getElementById('captchaBox').addEventListener('click', empezar);
 document.getElementById('captchaBox').addEventListener('touchstart', empezar, {passive:false});
 
 // ==========================================
-// 2. LÓGICA DE GENERACIÓN DE KEY (CORREGIDA)
+// 2. LÓGICA DE GENERACIÓN DE KEY
 // ==========================================
 let currentKey = "";
 
@@ -259,28 +259,23 @@ document.getElementById('btnGenerarKey').addEventListener('click', () => {
     const timer = setInterval(() => {
         timeLeft--;
         
-        // Si llega a 0, detenemos el contador y generamos la key
         if(timeLeft <= 0) {
             clearInterval(timer);
             
-            // Generar la Key
             const randomNum = Math.floor(10000 + Math.random() * 90000);
             currentKey = `Sensi-Tx-${randomNum}`;
             
-            // Guardar expiración (24 hrs) y estado
             const now = new Date().getTime();
             const expiration = now + (24 * 60 * 60 * 1000); 
             localStorage.setItem("SensiKey_Value", currentKey);
             localStorage.setItem("SensiKey_Expires", expiration);
             localStorage.setItem("SensiKey_Used", "false");
             
-            // Mostrar en pantalla
             loadingText.textContent = "";
             keyDisplay.innerHTML = `<span style="color:#00e5ff; font-size:22px;">${currentKey}</span>`;
             btnCopy.style.display = 'block';
             
         } else {
-            // Si aún no llega a 0, sigue mostrando el tiempo
             loadingText.textContent = `Generando en ${timeLeft} segundos...`;
         }
     }, 1000);
@@ -300,4 +295,4 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
 });
 </script>
 </body>
-  </html>
+</html>
